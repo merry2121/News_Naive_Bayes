@@ -411,3 +411,60 @@ if __name__ == "__main__":
         y_test,
         test_predictions
     )
+
+# ==============================
+# NAIVE BAYES DEMONSTRATION
+# ==============================
+
+example_text = test_texts[0]
+
+example_words = clean_tokens(example_text)
+
+example_features = text_to_features(
+    example_text,
+    vocabulary
+)
+
+model.explain_prediction(
+    example_features.reshape(1, -1),
+    vocabulary,
+    example_words
+)
+
+# ==============================
+# NAIVE BAYES PROBABILITY DEMONSTRATION
+# ==============================
+
+example_text = test_texts[0]
+
+example_words = clean_tokens(example_text)
+
+example_features = text_to_features(
+    example_text,
+    vocabulary
+)
+
+model.explain_prediction(
+    example_features.reshape(1, -1),
+    vocabulary,
+    example_words
+)
+
+# ==============================
+# NAIVE BAYES PROBABILITY DEMONSTRATION
+# ==============================
+
+example_text = test_texts[0]
+
+example_words = clean_tokens(example_text)
+
+example_features = text_to_features(
+    example_text,
+    vocabulary
+)
+
+model.explain_prediction(
+    example_features.reshape(1, -1),
+    vocabulary,
+    example_words
+)
