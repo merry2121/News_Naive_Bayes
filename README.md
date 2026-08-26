@@ -11,8 +11,6 @@ This project implements a "Multinomial Naive Bayes classifier from scratch using
 
 The model learns which words are common in each topic and uses their probabilities to predict the topic of a new article. The classifier is implemented manually without using a ready-made Naive Bayes classifier such as `MultinomialNB` from scikit-learn.
 
----
-
 2. Dataset
 
 The project uses the "AG News dataset" containing news article titles and descriptions.
@@ -47,8 +45,6 @@ Before training, the text is:
 
 This allows the model to use how often words appear when making predictions.
 
----
-
 4. How the Model Works
 
 The Multinomial Naive Bayes model calculates:
@@ -59,7 +55,6 @@ The Multinomial Naive Bayes model calculates:
 
 For each article, the model calculates a score for all four classes and selects the class with the highest score.
 
----
 5. Implementation
 
 The classifier was implemented from scratch using Python and NumPy without using scikit-learn's Naive Bayes implementation.
@@ -71,8 +66,6 @@ The project includes:
 - Naive Bayes training and prediction.
 - Accuracy, precision, recall, F1-score, and confusion matrix evaluation.
 - A probability demonstration showing how one article is classified.
-
----
 
 6. Results
 
@@ -96,8 +89,6 @@ The confusion matrix is available in:
 Detailed metrics are available in:
 
 `results/metrics.txt`
-
----
 
 7. How to Run
 
