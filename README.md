@@ -191,7 +191,7 @@ Therefore, multiplication becomes addition and the calculation is more numerical
 
 The class with the highest score becomes the prediction:
 
-Prediction=arg max_C Score(C)
+Prediction=class with the highest score
 
 ---
 
