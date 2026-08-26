@@ -112,7 +112,7 @@ For example, for the words football and team in a Sports article:
 
 Without the independence assumption:
 
- P(football, team \mid Sports) 
+ P(football, team | Sports) 
 
 With the Naive Bayes assumption:
 
