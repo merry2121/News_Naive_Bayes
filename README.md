@@ -18,16 +18,12 @@ No ready-made Naive Bayes classifier from libraries such as scikit-learn is used
 
 In this project, the probability of a class is calculated from the training data. This is called the **prior probability** because it is calculated before looking at the words in a new article.
 
-$$
 P(C)=\frac{\text{number of documents in class }C}
 {\text{total number of training documents}}
-$$
 
 For example, if 30,000 of 120,000 training articles are Sports:
 
-$$
 P(Sports)=\frac{30000}{120000}=0.25
-$$
 
 ---
 
@@ -35,15 +31,11 @@ $$
 
 Conditional probability means the probability of something **given that we already know something else**.
 
-$$
 P(A|B)=\frac{P(A\cap B)}{P(B)}
-$$
 
 In this project:
 
-$$
 P(word|class)
-$$
 
 means:
 
@@ -51,9 +43,7 @@ means:
 
 For example:
 
-$$
 P(football|Sports)
-$$
 
 is the probability of seeing **football** in a Sports article.
 
@@ -65,20 +55,16 @@ Joint probability describes the probability of multiple events occurring togethe
 
 For example:
 
-$$
 P(football,team|Sports)
-$$
 
 means the probability of seeing both **football** and **team** in a Sports article.
 
 Without the independence assumption:
 
-$$
 P(football,team|Sports)
 =
 P(football|Sports)
 P(team|football,Sports)
-$$
 
 The second term considers the fact that the probability of `team` may depend on already seeing `football`.
 
@@ -88,11 +74,9 @@ The second term considers the fact that the probability of `team` may depend on 
 
 Bayes' theorem allows us to update the probability of a class after observing the words in an article.
 
-$$
 P(C|W)=
 \frac{P(W|C)P(C)}
 {P(W)}
-$$
 
 where:
 
@@ -107,9 +91,7 @@ For an article such as:
 
 the model compares:
 
-$$
 P(Sports|football,team,championship)
-$$
 
 with the corresponding probabilities for World, Business, and Sci/Tech.
 
@@ -125,34 +107,26 @@ Naive Bayes makes a simplifying assumption:
 
 Therefore, instead of calculating the full joint probability:
 
-$$
 P(W|C)
-$$
 
 we approximate it as:
 
-$$
 P(W|C)
 \approx
 \prod_{i=1}^{n}P(w_i|C)
-$$
 
 For example:
 
-$$
 P(football,team|Sports)
 \approx
 P(football|Sports)P(team|Sports)
-$$
 
 This assumption is called **naive** because words in real language are not always independent, but the assumption makes the calculation simple and effective.
 
 The resulting Naive Bayes score is:
 
-$$
 P(C|W)\propto
 P(C)\prod_{i=1}^{n}P(w_i|C)
-$$
 
 The evidence \(P(W)\) is the same when comparing all classes, so we only need to compare the class scores.
 
@@ -180,33 +154,25 @@ The likelihood of a word \(w\) in class \(C\) is based on how often that word oc
 
 A zero count creates a problem:
 
-$$
 count(w,C)=0
-$$
 
 would give:
 
-$$
 P(w|C)=0
-$$
 
 Since Naive Bayes multiplies word probabilities, one zero would make the whole class score zero.
 
 To prevent this, **Laplace smoothing** adds 1 to the word count:
 
-$$
 P(w|C)=
 \frac{count(w,C)+1}
 {\text{total word count in }C+V}
-$$
 
 where \(V\) is the vocabulary size.
 
 The project uses **10,000 word features**, so the vocabulary size used in the smoothing calculation is:
 
-$$
 V=10,000
-$$
 
 Smoothing ensures that an unseen word receives a small probability instead of zero.
 
@@ -218,35 +184,27 @@ A document can contain many words, so multiplying many small probabilities can p
 
 Instead of multiplying:
 
-$$
 P(C)\prod_iP(w_i|C)
-$$
 
 we use logarithms:
 
-$$
 \boxed{
 Score(C)=
 \log P(C)+
 \sum_i\log P(w_i|C)
 }
-$$
 
 This works because:
 
-$$
 \log(ab)=\log(a)+\log(b)
-$$
 
 Therefore, multiplication becomes addition and the calculation is more numerically stable.
 
 The class with the highest score becomes the prediction:
 
-$$
 \boxed{
 Prediction=\arg\max_C Score(C)
 }
-$$
 
 ---
 
@@ -277,7 +235,6 @@ For each unseen test article, the model:
 
 The complete prediction process is:
 
-$$
 \boxed{
 \text{Article}
 \rightarrow
@@ -291,6 +248,5 @@ $$
 \rightarrow
 \text{Predicted Topic}
 }
-$$
 
 The code is organized into clear stages for **data processing, training, probability calculation, prediction, and evaluation**, with NumPy used for numerical operations.
