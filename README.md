@@ -235,18 +235,6 @@ For each unseen test article, the model:
 
 The complete prediction process is:
 
-\boxed{
-\text{Article}
-\rightarrow
-\text{Word Features}
-\rightarrow
-\text{Probabilities}
-\rightarrow
-\text{Class Scores}
-\rightarrow
-\text{Highest Score}
-\rightarrow
-\text{Predicted Topic}
-}
+Article --> Word features --> Probabilities --> Class Scores --> Highest Score --> Predicted Topic
 
 The code is organized into clear stages for **data processing, training, probability calculation, prediction, and evaluation**, with NumPy used for numerical operations.
