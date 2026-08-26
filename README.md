@@ -2,226 +2,107 @@
 
 ## 1. Project Overview
 
-This project implements a **Multinomial Naive Bayes classifier from scratch using Python and NumPy**. The goal is to classify AG News articles into four topics: **World, Sports, Business, and Sci/Tech**.
+This project implements a **Multinomial Naive Bayes classifier from scratch using Python and NumPy** to classify news articles into four topics:
 
-The model learns from the training data by calculating class probabilities and word probabilities. For a new article, it calculates a score for each topic and predicts the topic with the highest score.
+- **Class 1:** World
+- **Class 2:** Sports
+- **Class 3:** Business
+- **Class 4:** Sci/Tech
 
-No ready-made Naive Bayes classifier from libraries such as scikit-learn is used.
-
----
-
-## 2. How Naive Bayes Works in This Project
-
-## 2.1 Probability and Prior
-
-**Probability** describes how likely something is to happen.
-
-In this project, the probability of a class is calculated from the training data. This is called the **prior probability** because it is calculated before looking at the words in a new article.
-
-P(C)=\frac{\text{number of documents in class }C}
-{\text{total number of training documents}}
-P(C)= number of documents in class C / total number of training documents​
-
-For example, if 30,000 of 120,000 training articles are Sports:
-
-P(Sports)= 30000/120000 =0.25
+The model learns which words are common in each topic and uses their probabilities to predict the topic of a new article. The classifier is implemented manually without using a ready-made Naive Bayes classifier such as `MultinomialNB` from scikit-learn.
 
 ---
 
-## 2.2 Conditional Probability
+## 2. Dataset
 
-Conditional probability means the probability of something **given that we already know something else**.
+The project uses the **AG News dataset** containing news article titles and descriptions.
 
-P(A∣B) = P(A∩B) / P(B)
-	​
-In this project:
+- **Training articles:** 120,000
+- **Test articles:** 7,600
+- **Training articles per class:** 30,000
+- **Classes:** 4
+- **Vocabulary:** 10,000 most frequent words
 
-P(word|class)
+| Class | Topic |
+|---|---|
+| 1 | World |
+| 2 | Sports |
+| 3 | Business |
+| 4 | Sci/Tech |
 
-means:
+The training data is balanced because each class contains 30,000 articles.
 
-> How likely is this word to appear when the article belongs to this class?
+```text
+data/
+├── train.csv
+└── test.csv
+## 3. Text Preprocessing and Features
 
-For example:
+Before training, the text is:
+- Converted to lowercase.
+- Split into alphabetic words.
+- Short words and common stop words are removed.
+- The 10,000 most frequent words are selected as the vocabulary.
+- Each article is represented by a word-count vector.
 
-P(football|Sports)
-
-is the probability of seeing **football** in a Sports article.
-
----
-
-## 2.3 Joint Probability
-
-Joint probability describes the probability of multiple events occurring together.
-
-For example:
-
-P(football,team|Sports)
-
-means the probability of seeing both **football** and **team** in a Sports article.
-
-Without the independence assumption:
-
-P(football,team|Sports)
-=
-P(football|Sports)
-P(team|football,Sports)
-
-The second term considers the fact that the probability of `team` may depend on already seeing `football`.
+This allows the model to use how often words appear when making predictions.
 
 ---
 
-## 2.4 Bayes' Theorem
+## 4. How the Model Works
 
-Bayes' theorem allows us to update the probability of a class after observing the words in an article.
+The Multinomial Naive Bayes model calculates:
+- **Prior probability:** how common each topic is.
+- **Word probability:** how likely a word is to appear in a topic.
+- **Laplace smoothing:** prevents unseen words from having zero probability.
+- **Log probabilities:** make calculations more stable.
 
-P(C|W)= ( P(W|C)P(C) )/P(W)
-
-where:
-
-* (P(C|W)) = **Posterior**: probability of the class after seeing the words
-* (P(W|C)) = **Likelihood**: how likely the words are in that class
-* (P(C)) = **Prior**: how common the class is before seeing the words
-* (P(W)) = **Evidence**: how common the words are overall
-
-For an article such as:
-
-> `football team championship`
-
-the model compares:
-
-P(Sports|football,team,championship)
-
-with the corresponding probabilities for World, Business, and Sci/Tech.
-
-The class with the highest score is selected.
+For each article, the model calculates a score for all four classes and selects the class with the highest score.
 
 ---
 
-## 2.5 Naive Bayes and Conditional Independence
+## 5. Implementation
 
-Naive Bayes makes a simplifying assumption:
+The classifier was implemented **from scratch using Python and NumPy** without using scikit-learn's Naive Bayes implementation.
 
-> **The words are conditionally independent once the class is known.**
-
-Naive Bayes makes a simplifying assumption:
-
-Once we know the class, we treat the words as independent of each other.
-
-For example, for the words football and team in a Sports article:
-
-Without the independence assumption:
-
- P(football, team | Sports) 
-
-With the Naive Bayes assumption:
-
- P(football, team|Sports) ≈ P(football|Sports) * P(team|Sports) 
-
-For an article containing many words:
-
- P(w_1,w_2,...,w_n|C) ≈ P(w_1| C) * P(w_2|C) * ... * P(w_n|C) 
-
-Therefore, for each class C, the model calculates:
-
- Score(C) = P(C) * P(w_1|C) * P(w_2|C) * ... * P(w_n|C) 
-
-The model calculates this score for World, Sports, Business, and Sci/Tech and chooses the class with the highest score.
-
-The assumption is called naive because words in real language are not always independent. However, this assumption makes the calculation much simpler and works well for text classification.
-
-## 2.6 Why Multinomial Naive Bayes?
-
-The model is **multinomial** because it works with **word frequencies/counts**.
-
-For example:
-
-| Word     | Count |
-| -------- | ----: |
-| team     |     2 |
-| football |     1 |
-| goal     |     1 |
-
-The model learns how frequently words occur in each news category and uses these counts to calculate word probabilities.
+The project includes:
+- Text preprocessing and tokenization.
+- Vocabulary creation.
+- Word-count feature extraction.
+- Naive Bayes training and prediction.
+- Accuracy, precision, recall, F1-score, and confusion matrix evaluation.
+- A probability demonstration showing how one article is classified.
 
 ---
 
-## 2.7 Likelihood and Laplace Smoothing
+## 6. Results
 
-The likelihood of a word \(w\) in class \(C\) is based on how often that word occurs in that class.
+The model was tested on **7,600 articles** using **10,000 word features**.
 
-A zero count creates a problem:
+**Accuracy: 89.18%**
 
-count(w,C)=0
+| Class | Topic | Precision | Recall | F1-score |
+|---|---|---:|---:|---:|
+| 1 | World | 89.94% | 88.95% | 89.44% |
+| 2 | Sports | 94.20% | 97.47% | 95.81% |
+| 3 | Business | 86.84% | 83.00% | 84.88% |
+| 4 | Sci/Tech | 85.56% | 87.32% | 86.43% |
 
-would give:
+The model performed best on **Sports**, with an F1-score of **95.81%**.
 
-P(w|C)=0
+The confusion matrix is available in:
 
-Since Naive Bayes multiplies word probabilities, one zero would make the whole class score zero.
+`results/confusion_matrix.png`
 
-To prevent this, **Laplace smoothing** adds 1 to the word count:
+Detailed metrics are available in:
 
-P(w∣C)= ( count(w,C)+1 ) / ( total word count in C + V )​
-
-where V is the vocabulary size.
-
-The project uses **10,000 word features**, so the vocabulary size used in the smoothing calculation is:
-
-V=10,000
-
-Smoothing ensures that an unseen word receives a small probability instead of zero.
+`results/metrics.txt`
 
 ---
 
-## 2.8 Log Probabilities
+## 7. How to Run
 
-A document can contain many words, so multiplying many small probabilities can produce extremely small numbers.
+Install the required packages:
 
-Instead of multiplying:
-P(C) ∏ Pi(w_i|C)
-
-we use logarithms:
-Score(C)=logP(C)+ ∑ log(P(w_i|C)), i= 1 upto n
-
-This works because:
-log(ab)=log(a)+log(b)
-
-Therefore, multiplication becomes addition and the calculation is more numerically stable.
-
-The class with the highest score becomes the prediction:
-
-Prediction=class with the highest score
-
----
-
-## 3. How the Classifier Is Implemented
-
-The classifier is implemented **from scratch using NumPy**. The implementation manually handles the main steps of Naive Bayes instead of using a ready-made classifier.
-
-### Training
-
-The model:
-
-1. Counts the documents belonging to each class.
-2. Calculates the **prior probability** of each class.
-3. Counts word occurrences for each class.
-4. Uses the word counts to calculate **likelihoods**.
-5. Applies **Laplace smoothing**.
-6. Converts probabilities to **log probabilities**.
-
-### Prediction
-
-For each unseen test article, the model:
-
-1. Uses its word features.
-2. Calculates a score for each of the four classes.
-3. Adds the log prior and the log likelihoods.
-4. Compares the four class scores.
-5. Selects the class with the highest score.
-
-The complete prediction process is:
-
-Article --> Word features --> Probabilities --> Class Scores --> Highest Score --> Predicted Topic
-
-The code is organized into clear stages for **data processing, training, probability calculation, prediction, and evaluation**, with NumPy used for numerical operations.
+```bash
+pip install -r requirements.txt
