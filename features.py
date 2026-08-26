@@ -1,6 +1,8 @@
 import csv
 import re
+import os
 import numpy as np
+import matplotlib.pyplot as plt
 
 from naive_bayes import MultinomialNaiveBayes
 
@@ -151,13 +153,15 @@ def text_to_features(text, vocabulary):
 
 def evaluate_model(y_true, y_pred):
     """
-    Calculate accuracy, confusion matrix,
+    Calculate and save accuracy, confusion matrix,
     precision, recall, and F1-score.
     """
 
+    # Create results folder if it does not exist
+    os.makedirs("results", exist_ok=True)
+
     # Accuracy
     correct = np.sum(y_pred == y_true)
-
     accuracy = correct / len(y_true)
 
     print("\nAccuracy:", accuracy)
@@ -192,49 +196,144 @@ def evaluate_model(y_true, y_pred):
     print("\nConfusion Matrix:")
     print(confusion_matrix)
 
-    # Precision, Recall, F1
-    for i, class_label in enumerate(classes):
+    # Save metrics to text file
+    with open(
+        "results/metrics.txt",
+        "w",
+        encoding="utf-8"
+    ) as file:
 
-        true_positive = confusion_matrix[
-            i, i
-        ]
-
-        false_positive = (
-            np.sum(confusion_matrix[:, i])
-            - true_positive
+        file.write(
+            "News Topic Classification using "
+            "Multinomial Naive Bayes\n"
         )
 
-        false_negative = (
-            np.sum(confusion_matrix[i, :])
-            - true_positive
+        file.write(
+            "=" * 60 + "\n\n"
         )
 
-        precision = (
-            true_positive /
-            (true_positive + false_positive)
-            if true_positive + false_positive > 0
-            else 0
+        file.write(
+            f"Number of test articles: {len(y_true)}\n"
         )
 
-        recall = (
-            true_positive /
-            (true_positive + false_negative)
-            if true_positive + false_negative > 0
-            else 0
+        file.write(
+            f"Vocabulary size: {len(vocabulary)}\n"
         )
 
-        f1 = (
-            2 * precision * recall /
-            (precision + recall)
-            if precision + recall > 0
-            else 0
+        file.write(
+            f"Accuracy: {accuracy:.6f}\n"
         )
 
-        print(f"\nClass {class_label}:")
-        print("Precision:", precision)
-        print("Recall:", recall)
-        print("F1-score:", f1)
+        file.write(
+            f"Accuracy (%): {accuracy * 100:.2f}%\n\n"
+        )
 
+        file.write("Confusion Matrix:\n")
+        file.write(
+            np.array2string(confusion_matrix)
+        )
+        file.write("\n\n")
+
+        # Classification results
+        for i, class_label in enumerate(classes):
+
+            true_positive = confusion_matrix[
+                i, i
+            ]
+
+            false_positive = (
+                np.sum(confusion_matrix[:, i])
+                - true_positive
+            )
+
+            false_negative = (
+                np.sum(confusion_matrix[i, :])
+                - true_positive
+            )
+
+            precision = (
+                true_positive /
+                (true_positive + false_positive)
+                if true_positive + false_positive > 0
+                else 0
+            )
+
+            recall = (
+                true_positive /
+                (true_positive + false_negative)
+                if true_positive + false_negative > 0
+                else 0
+            )
+
+            f1 = (
+                2 * precision * recall /
+                (precision + recall)
+                if precision + recall > 0
+                else 0
+            )
+
+            print(f"\nClass {class_label}:")
+            print("Precision:", precision)
+            print("Recall:", recall)
+            print("F1-score:", f1)
+
+            file.write(f"Class {class_label}:\n")
+            file.write(
+                f"Precision: {precision:.6f}\n"
+            )
+            file.write(
+                f"Recall: {recall:.6f}\n"
+            )
+            file.write(
+                f"F1-score: {f1:.6f}\n\n"
+            )
+
+    # Save confusion matrix as PNG
+    plt.figure(figsize=(7, 6))
+
+    plt.imshow(
+        confusion_matrix,
+        interpolation="nearest"
+    )
+
+    plt.title("Naive Bayes Confusion Matrix")
+    plt.xlabel("Predicted Label")
+    plt.ylabel("Actual Label")
+
+    plt.xticks(
+        range(len(classes)),
+        classes
+    )
+
+    plt.yticks(
+        range(len(classes)),
+        classes
+    )
+
+    # Add numbers to the matrix
+    for i in range(len(classes)):
+        for j in range(len(classes)):
+            plt.text(
+                j,
+                i,
+                confusion_matrix[i, j],
+                ha="center",
+                va="center"
+            )
+
+    plt.colorbar()
+    plt.tight_layout()
+
+    plt.savefig(
+        "results/confusion_matrix.png",
+        dpi=300
+    )
+
+    plt.close()
+
+    print(
+        "\nResults saved to the 'results' folder."
+    )
 
 # ==========================================
 # MAIN PROGRAM
@@ -414,44 +513,6 @@ if __name__ == "__main__":
 
 # ==============================
 # NAIVE BAYES DEMONSTRATION
-# ==============================
-
-example_text = test_texts[0]
-
-example_words = clean_tokens(example_text)
-
-example_features = text_to_features(
-    example_text,
-    vocabulary
-)
-
-model.explain_prediction(
-    example_features.reshape(1, -1),
-    vocabulary,
-    example_words
-)
-
-# ==============================
-# NAIVE BAYES PROBABILITY DEMONSTRATION
-# ==============================
-
-example_text = test_texts[0]
-
-example_words = clean_tokens(example_text)
-
-example_features = text_to_features(
-    example_text,
-    vocabulary
-)
-
-model.explain_prediction(
-    example_features.reshape(1, -1),
-    vocabulary,
-    example_words
-)
-
-# ==============================
-# NAIVE BAYES PROBABILITY DEMONSTRATION
 # ==============================
 
 example_text = test_texts[0]
