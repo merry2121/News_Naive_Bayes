@@ -99,7 +99,7 @@ Detailed metrics are available in:
 
 ---
 
-## 7. How to Run
+7. How to Run
 
 Install the required packages:
 
