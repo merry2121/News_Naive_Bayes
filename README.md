@@ -182,7 +182,7 @@ Instead of multiplying:
 P(C) ∏ Pi(w_i|C)
 
 we use logarithms:
-Score(C)=logP(C)+ i= 1-n ∑ log(P(w_i|C))
+Score(C)=logP(C)+ ∑ log(P(w_i|C)), i= 1 upto n
 
 This works because:
 log(ab)=log(a)+log(b)
