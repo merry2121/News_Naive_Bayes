@@ -10,7 +10,7 @@ No ready-made Naive Bayes classifier from libraries such as scikit-learn is used
 
 ---
 
-# 2. Conceptual & Mathematical Understanding
+## 2. How Naive Bayes Works in This Project
 
 ## 2.1 Probability and Prior
 
@@ -208,7 +208,7 @@ Prediction=\arg\max_C Score(C)
 
 ---
 
-# 3. Implementation & Code Quality
+## 3. How the Classifier Is Implemented
 
 The classifier is implemented **from scratch using NumPy**. The implementation manually handles the main steps of Naive Bayes instead of using a ready-made classifier.
 
